@@ -1,24 +1,32 @@
 ###########
 # Building from directory
-# cHILtonik/src
+# cHiLtonik/src
 
-rm -rf build/; mkdir -p build/obj build/bin
+# cleanup old builds
 
-ghc -Wno-x-partial -odir build/obj -hidir build/obj -o build/bin  -c GenerateCodeForBash.hs --make
+bash cleanBuild.sh
 
-# ParseTestSpec.o and ParseTestSpec.hi will be compiled automatically
+# then, build new binaries from the Haskell source
 
-ghc -o build/bin/GenerateCodeForBash  -odir build/obj -hidir build/obj build/obj/Main.o build/obj/ParseTestSpec.o
+bash doBuild.sh
 
-###########
-# Building from directory
-# cHILtonik
+# Link binaries and shell scripts into a directory,
+# which is on your search $PATH
 
-rm -rf build/; mkdir -p build/obj build/bin
+# e.g. if $HOME/bin is on your search path:
 
-ghc -Wno-x-partial -isrc -odir build/obj -hidir build/obj -o build/bin  -c src/GenerateCodeForBash.hs --make
+cd $HOME/bin
+path_to_cHiLtonic=".."
 
-# ParseTestSpec.o and ParseTestSpec.hi will be compiled automatically
+rm -f GenerateCodeForBash
+rm -f genTestStats
+rm -f genTestStatsFilter
+rm -f runTestScript
 
-ghc -o build/bin/GenerateCodeForBash  -odir build/obj -hidir build/obj build/obj/Main.o build/obj/ParseTestSpec.o
+ln -s ${path_to_cHiLtonic}/cHiLtonik/src/build/bin/GenerateCodeForBash
+ln -s ${path_to_cHiLtonic}/cHiLtonik/src/genTestStats
+ln -s ${path_to_cHiLtonic}/cHiLtonik/src/genTestStatsFilter
+ln -s ${path_to_cHiLtonic}/cHiLtonik/src/runTestScript
+
+
 
