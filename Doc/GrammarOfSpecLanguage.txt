@@ -1,0 +1,113 @@
+This is only a brief description of the concrete syntax for spec files.
+
+The details can be found in the file ParseTestSpec.hs,
+which implements the parser with a technique called
+functional combinator parsing.
+
+# --------------------------------
+# Syntax of spec files
+# --------------------------------
+
+<spec>      ::= <statement>
+
+# --------------------------------
+# Syntax of C-style comments
+# --------------------------------
+
+There are single line comments started by '//'
+and multi line comments started by '/*'
+and terminated by '*/' 
+
+# --------------------------------
+# Syntax of statements
+# --------------------------------
+
+<statement> ::= <ifStmt>
+              | <whileStmt>
+              | <fbStmt>
+              | <pbStmt>
+              | <passStmt>
+              | <failStmt>
+              | <assignStmt>
+              | <allStmt>
+              | <mayStmt>
+              | <anyStmt>
+              | <runStmt>
+              | <callStmt>
+              | <printStmt>
+
+<list_of_statements> ::= <statement>
+                       | <statement> <list_of_statements>
+
+<allStmt>    ::= 'allseq' <list_of_statements> 'end'
+<mayStmt>    ::= 'mayseq' <list_of_statements> 'end'
+<anyStmt>    ::= 'anyseq' <list_of_statements> 'end'
+
+<ifStmt>     ::= 'if' <bExpression> ['then'] <statement>
+               | 'if' <bExpression> ['then'] <statement> 'else' <statement>
+
+<whileStmt>  ::= 'while' <bExpression> <statement>
+
+<fbStmt>     ::= 'fail_and_break' ';'
+<pbStmt>     ::= 'pass_and_break' ';'
+<passStmt>   ::= 'pass' ';'
+<failStmt>   ::= 'fail' ';'
+
+<assignStmt> ::= <identifier> ':=' <aexpr> ';'
+               | <identifier> ':=' 'query' <stringLiteral> ';'
+
+<runStmt>    ::= 'run'   <stringLiteral> ';'
+<callStmt>   ::= 'call'  <stringLiteral> ';'
+<printStmt>  ::= 'print' <stringLiteral> ';'
+
+
+# --------------------------------
+# Syntax of arithmetic expressions
+# --------------------------------
+
+<aExpression> ::= <identifier>
+                | <integer>
+                | '-' <aExpression>
+                | <aExpression> <aOp> <aExpression>
+                | '(' <aExpression> ')'
+
+<aOp> ::= '*' | '/' | '+' | '-' 
+
+where the unary '-' has the highest binding power,
+followed by binary operators '*', '/'  associating to the left
+followed by binary operators '+', '-'  associating to the left
+
+# --------------------------------
+# Syntax of boolean expressions
+# --------------------------------
+
+<bExpression> ::= <identifier>
+                | 'true'
+                | 'false'
+                | 'not' <bExpression>
+                | <sVar> 'equals'  <sTerm>
+                | <sVar> 'is' 'like' <sTerm>
+                | <sVar> 'matches' <sTerm>
+                | <bExpression> <bOp> <bExpression>
+                | <aExpression> <relOp> <aExpression>
+                | '(' <bExpression> ')'
+
+<bOp> ::= 'and' | 'or'
+
+<relOp> ::= '>' | '<' | '<=' | '>=' | '==' | '/='
+
+<sTerm> ::= <SVar> | <stringLiteral>
+<sVar>  ::= <identifier>
+
+where the unary 'not' has the highest binding power,
+followed by binary operator 'and' associating to the right
+followed by binary operator 'or'  associating to the right
+
+The only available relational operatoris for string comparison are
+  'equals', 'is_like' and 'matches'
+where the left operand has to be a variable.
+The right operand my be a string or a variable.
+
+We support only arithemtic operations for integers!
+There is no support for floating point numbers!
+

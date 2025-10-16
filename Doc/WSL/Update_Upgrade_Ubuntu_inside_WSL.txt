@@ -1,0 +1,19 @@
+# -----------------
+# Update Ubuntu
+# -----------------
+
+# Import:
+# Correctly set and sync your system clock on windows.
+# Otherwise, apt-get update will fail
+
+sudo apt-get update
+
+
+# -----------------
+# Update Ubuntu
+# -----------------
+
+
+sudo apt-get upgrade
+
+

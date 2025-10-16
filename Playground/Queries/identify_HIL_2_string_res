@@ -1,0 +1,9 @@
+#!/bin/bash
+echo "I am script $0"
+shift
+echo "Called with parameters:"
+for i in "$@"; do
+  printf '%s\n' "$i"
+done
+echo "I am a board of the following brand: V2-M9-limited"
+exit 0

@@ -1,0 +1,23 @@
+####
+# Generate bash code from test specifications
+# from all '*.tspec' files in directory 'Specs'
+
+cd Playground
+
+make clean
+make
+
+###
+# Special make targets
+
+make show_sources:
+  Echo all source files in the directory $(SPEC_DIR)
+
+make show_targets:
+  Echo all target files in the directory $(SCRIPT_DIR)
+                   
+clean:
+  Cleanup the entire target directory
+  This is directory $SCRIPT_DIR
+
+

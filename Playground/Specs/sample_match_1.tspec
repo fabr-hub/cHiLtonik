@@ -1,0 +1,26 @@
+// An example test specification
+// * using query identify_HIL
+// * matching a string against a regular expression
+// * echoing some additional text to stdout
+
+allseq
+  //model := query "Queries/identify_HIL_string_res";
+  model := query "Queries/identify_HIL_2_string_res";
+
+  if model matches "M9"
+  //if model matches ".*M9.*"
+  //if model matches "^M9$"
+  //if "bums didl" matches "M9"
+    allseq
+      print "We got some M9 board in the test environment";
+      run "ExecutableTests/m9_test2";
+    end
+  else
+    allseq
+      print "Unexpected board";
+      fail;
+    end
+
+  run "ExecutableTests/test5";
+end
+

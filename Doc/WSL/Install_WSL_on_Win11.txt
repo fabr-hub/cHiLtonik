@@ -1,0 +1,43 @@
+Installing WSL (eiter 1 or 2) on Windows 11
+   Version 10.0.22621, Build 22621
+
+Last updated: 18.04.2025
+
+See
+https://learn.microsoft.com/en-us/windows/wsl/install
+
+
+1) Open a command shell (cmd.exe) or a powershell as administrator
+
+2) In that admin shell, install WSL
+
+   wsl --install Ubuntu-22.04
+
+   This will install WSL and a Ubuntu as a default.
+
+   If you prefer another Linux distro, add that as an option.
+
+   wsl --list --online 
+   wsl --install -d <Distribution Name>
+
+   The default version of WSL is 2.
+
+   You can change the WSL version from 2 to 1 and back later on.
+   See file SwitchVersionOfWSL.txt
+
+  REBOOT
+
+3) Start the WSL
+
+   Configure user and password
+
+4) Add optional Windows 11 component 'Windows Subsystem for Linux'
+
+   This module is no longer intalled on Win 11 by default.
+   However, we need the component in order to run WSL 1
+
+   WinKey-I / System / Optional Features -> More Windows Functions
+
+   In the new window go to the end of the tree of features and activate
+      Windows Subsystem for Linux
+

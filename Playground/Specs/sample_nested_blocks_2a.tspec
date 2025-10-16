@@ -1,0 +1,27 @@
+// Test nested conditionals
+
+allseq
+  z := query "Queries/query1_int_res";
+
+  if (z > 25)
+    allseq
+      run "ExecutableTests/extra_test1";
+    end
+  else
+    allseq
+      if (z > 15)
+        allseq
+          run "ExecutableTests/extra_test2";
+        end
+      else
+        allseq
+          y := 2+3*z;
+          // This yields a WARNING about a vacuous result 'UNDEF'
+          // Consider to add 'pass' or 'fail' here
+          //pass;
+          //fail;
+        end
+    end
+  // Play with commenting out the next command
+  run "ExecutableTests/test4";
+end

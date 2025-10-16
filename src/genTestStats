@@ -1,0 +1,22 @@
+#!/bin/bash
+# Wrapper for perl script  genTestStatsFilter
+
+if [ $# -ne 1 ]
+then
+  echo "Please provide a parameter to the wrapper:"
+  echo "usage:"
+  echo "  $0 dirname"
+  echo "e.g."
+  echo "  $0 Output"
+  exit 1
+fi
+
+if [ ! -d $1 ]
+then
+  echo "Parameter is not a directory name"
+  exit 1
+fi
+
+find $1 -name '*.out' -exec egrep 'Calling test|Running test' {} /dev/null \; | genTestStatsFilter
+
+exit 0

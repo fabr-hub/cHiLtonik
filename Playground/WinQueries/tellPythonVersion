@@ -1,0 +1,8 @@
+#! /home/llocal/bin/python3.exe
+#! /mnt/c/Users/ms_cl/AppData/Local/Microsoft/WindowsApps/python3.exe
+#! /usr/bin/python3
+
+import sys
+
+print("I am Python version: %s" % sys.version);
+

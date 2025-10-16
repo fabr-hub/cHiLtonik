@@ -1,0 +1,49 @@
+// Test nested conditionals
+// Parse like this:
+// GenerateCodeForBash -p -f "Specs/sample_nested_blocks_2b.tspec"
+//
+// The option -p forces the generator to stop after parsing the
+// test specification. No script is generated.
+//
+
+allseq
+  z := query "Queries/query1_int_res" "Bla Bums" "Didl" "Dum";
+
+  if z > 25 run "ExecutableTests/extra_test1";
+  else
+    if z > 15 run "ExecutableTests/extra_test2";
+    else y := 2+3*z;
+
+    // Due to missing exlicite boxing by allseq|mayseq|anyseq
+    // we miss the fact, that the assignment y := 2+3*z;
+    // does not produces a test result.
+
+  // Play with commenting out the next command
+  run "ExecutableTests/test4";
+end
+
+/* -----------------------------------------------------------------------
+
+This results in the following AST (layout post processed)
+
+Like in C, the parser attaches the else to the innermost conditional.
+This default decides the so-called shift-reduce conflict resulting
+from nested conditionals with dangling else branches.
+
+AllSeq
+    [AssignQueryRes "z"
+        "Queries/query1_int_res"
+    ,If2 (RBinary Gthan
+            (Var "z")
+            (IntConst 25))
+        (Run "ExecutableTests/extra_test1")
+        (If2 (RBinary Gthan
+                (Var "z")
+                (IntConst 15))
+            (Run "ExecutableTests/extra_test2")
+            (Assign "y"
+                (ABinary Add (IntConst 2) (ABinary Multiply (IntConst 3) (Var "z")))))
+    ,Run "ExecutableTests/test4"
+    ]
+
+*/

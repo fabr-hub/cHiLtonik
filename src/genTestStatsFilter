@@ -1,0 +1,43 @@
+#!/usr/bin/perl
+# Filter out some interesting lines and columns from test output files
+#
+# Author: FABR
+#
+
+while(<STDIN>) {
+  if (/Running test/ ){
+    #printf(STDOUT "%s", $_);
+    ($tname,$tres) = m{^.*Running\stest\s([\S]+)\sproduced\svalue\s'([\S]+)'.*$};
+
+    #printf(STDOUT "test=%s\tres=%s\n", $tname, $tres);
+
+    # store statistics
+    $key="$tname:$tres";
+    $test_stats{$key} = $test_stats{$key} + 1;
+  }
+
+  if (/Calling test/ ){
+    #printf(STDOUT "%s", $_);
+    ($tname,$tres) = m{^.*Calling\stest\sscript\s([\S]+)\sproduced\svalue\s'([\S]+)'.*$};
+
+    #printf(STDOUT "test=%s\tres=%s\n", $tname, $tres);
+
+    # store statistics
+    $key="$tname:$tres";
+    $script_stats{$key} = $script_stats{$key} + 1;
+  }
+}
+
+# print statistics
+
+printf(STDOUT "\nTest statistics:\n");
+foreach (sort keys %test_stats) {
+  printf(STDOUT "%5d\t%s\n",$test_stats{$_},$_);
+}
+
+printf(STDOUT "\nScript statistics:\n");
+foreach (sort keys %script_stats) {
+  printf(STDOUT "%5d\t%s\n",$script_stats{$_},$_);
+}
+printf(STDOUT "\n");
+

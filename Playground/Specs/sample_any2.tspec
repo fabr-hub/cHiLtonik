@@ -1,0 +1,13 @@
+allseq
+  run "ExecutableTests/test4";
+  anyseq
+    run "ExecutableTests/test9";
+    v2 := query "Queries/query3_int_res";
+    //pass;
+    //fail;
+  end
+
+  //pass;
+  run "ExecutableTests/test6";
+end
+

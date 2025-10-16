@@ -1,0 +1,20 @@
+// An example test specification: long variant
+
+allseq
+  // Run query "query1_int_res"
+  z := query "Queries/query1_int_res";
+
+  if z > 25   // the last line of output will be compared arithmetically
+              // to the integer value 25
+    run "ExecutableTests/extra_test1";
+  else pass;   // is optional, since the parser accepts single branch conditionals
+
+  // Run executable file test2 for 5 times
+  x := 0;
+  while x < 5
+    allseq 
+      run "ExecutableTests/test2";
+      x := x+1;
+    end
+
+end

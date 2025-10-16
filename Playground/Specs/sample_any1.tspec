@@ -1,0 +1,13 @@
+allseq
+  run "ExecutableTests/test4";
+  anyseq
+    run "ExecutableTests/test7";
+    //pass;
+    fail;
+    run "ExecutableTests/test8";
+  end
+  //pass;
+  fail;
+  run "ExecutableTests/test6";
+end
+

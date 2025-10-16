@@ -1,0 +1,6 @@
+allseq
+  run "ExecutableTests/test4" "Speed=12" "Time1=14";
+  run "ExecutableTests/test5";
+  run "ExecutableTests/test6" "Bla Bums" "Didl" "Dum";
+end
+

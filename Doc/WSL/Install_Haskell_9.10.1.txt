@@ -1,0 +1,127 @@
+#----------------------------------------------------------
+# Install Haskell 9.10.1 on Ubuntu 24.04
+#----------------------------------------------------------
+#
+# Prerequisite:
+# Your system time is set correctly (synched) on windows.
+# Otherwise, the apt-get update will fail
+#
+
+# -----------------------
+# In a sudo shell as root
+# -----------------------
+
+apt-get update
+
+DEBIAN_FRONTEND=noninteractive \
+apt-get --assume-yes --allow-unauthenticated install \
+  software-properties-common \
+  gcc \
+  tree \
+  htop \
+  build-essential \
+  curl \
+  libffi-dev \
+  libffi8ubuntu1 \
+  libgmp-dev \
+  libgmp10 \
+  libncurses-dev \
+  libncurses5 \
+  libtinfo5 \
+  pkg-config
+
+#----------------------------------------------------------
+# Force a non-interactive, minimal installation of ghcup
+#----------------------------------------------------------
+# Assumption:
+# No ghc, stack, cabal, hls are installed
+
+# Important:
+# For installing Haskell via ghcup you need to run your VM under WSL 2.
+# You can switch back to WSL 1 after the installation.
+#
+# Reason:
+# If yo run WSL 1, the installation fails due to timing problems.
+# There are problems with the filesystem and handling of temporary files.
+
+Example: error message during installation of ghc under WSL1:
+
+~/.ghcup/bin/ghcup install ghc 9.10.1
+
+PROBLEM
+
+ghc-pkg: Couldn't open database
+/home/regensbu/.ghcup/tmp/ghcup-fddbea1bb965f3a5/home/regensbu/.ghcup/ghc/9.10.1/lib/ghc-9.10.1/lib/package.conf.d
+for modification: {handle:
+/home/regensbu/.ghcup/tmp/ghcup-fddbea1bb965f3a5/home/regensbu/.ghcup/ghc/9.10.1/lib/ghc-9.10.1/lib/package.conf.d/package.cache.lock}:
+hLock: invalid argument (Invalid argument)
+
+
+# -----------------------
+# As a normal user
+# -----------------------
+
+curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org \
+    | BOOTSTRAP_HASKELL_NONINTERACTIVE=1 BOOTSTRAP_HASKELL_MINIMAL=1 sh
+
+
+#> output
+In order to run ghc and cabal, you need to adjust your PATH variable.  To
+do so, you may want to run 'source /home/regensbu/.ghcup/env' in your
+current terminal session as well as your shell configuration (e.g.
+~/.bashrc).
+
+
+# Install ghc, cabal, stack and hls
+
+~/.ghcup/bin/ghcup install ghc 9.10.1
+
+~/.ghcup/bin/ghcup install cabal latest
+
+~/.ghcup/bin/ghcup install stack latest
+
+~/.ghcup/bin/ghcup install hls
+
+
+# Add the line
+#    source /home/regensbu/.ghcup/env
+# to ~/.bash_profile
+
+cat >> $HOME/.profile <<'EOF'
+
+#-------- for Haskell
+source $HOME/.ghcup/env
+
+EOF
+
+# Link current ghc versions
+
+cd ~/.ghcup/bin
+ln -s ./ghci-9.10.1 ./ghci
+ln -s ./ghc-9.10.1  ./ghc
+
+# Generate config for a default cabal project
+
+mkdir -p $HOME/.stack/global-project
+
+cat > $HOME/.stack/global-project/stack.yaml <<'HERE'
+# This is the implicit global project's config file, which is only used when
+# 'stack' is run outside of a real project. Settings here do _not_ act as
+# defaults for all projects. To change Stack's default settings, edit
+# '$HOME/.stack/config.yaml' instead.
+#
+# For more information about Stack's configuration, see
+# http://docs.haskellstack.org/en/stable/yaml_configuration/
+#
+
+# TODO: check resolver
+# ghci 9.10.1 has no LTS resover yet as of 23.01.2025
+# In the long term, change the resolver to some LTS version for 9.10.1
+
+#resolver: nightly-2025-04-18 # with ghci 9.10.1
+resolver: nightly-2025-01-21 # with ghci 9.10.1
+#resolver: lts-21.1 # with ghci 9.4.5
+#resolver: lts-21.21 # with ghci 9.4.7
+packages: []
+HERE
+

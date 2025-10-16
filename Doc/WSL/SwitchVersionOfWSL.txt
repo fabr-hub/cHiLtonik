@@ -1,0 +1,45 @@
+Switch Version of WSL: 1 <-> 2
+
+Windows Version 10.0.22621, Build 22621
+
+Last updated: 18.04.2025
+
+See
+https://learn.microsoft.com/en-us/windows/wsl/install
+
+
+1) Open a command shell (cmd.exe) or a powershell as administrator
+
+
+2) Check version of WSL
+
+   In a Command-Shell|Powershell with administrative permissions
+
+   wsl -l -v
+
+   You will either see
+
+   NAME      STATE           VERSION
+   * Ubuntu  Running         1
+
+   or
+
+   NAME      STATE           VERSION
+   * Ubuntu  Running         2
+
+3) Downgrade version of WSL from 2 to 1
+
+   In a Command-Shell|Powershell with administrative permissions
+
+    wsl -l -v
+
+    wsl --set-version ubuntu 1
+
+4) Upgrade version of WSL from 1 to 2
+
+   In a Command-Shell|Powershell with administrative permissions
+
+    wsl -l -v
+
+    wsl --set-version ubuntu 1
+

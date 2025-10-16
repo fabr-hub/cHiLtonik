@@ -1,0 +1,9 @@
+allseq
+  run "ExecutableTests/test4";
+  allseq
+    run "ExecutableTests/test2";
+    run "ExecutableTests/test5";
+  end
+  run "ExecutableTests/test6";
+end
+

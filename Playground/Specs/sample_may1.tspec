@@ -1,0 +1,36 @@
+// An example test specification
+// * using query identify_HIL
+// * testing a string for equality
+// * testing an integer for equality
+
+allseq
+  model := query "Queries/identify_HIL_string_res";
+
+  if (model equals "M9")
+    allseq
+      run "ExecutableTests/m9_test1";
+      run "ExecutableTests/m9_test2";
+    end
+  else
+    allseq
+      print "Unexpected board";
+      fail;
+    end
+
+
+  res := query "Queries/query3_int_res";
+  if (res == 24)
+    mayseq
+      run "ExecutableTests/may_test1";
+      run "ExecutableTests/may_test2";
+      run "ExecutableTests/may_test4";
+    end
+  else
+    mayseq
+      run "ExecutableTests/may_test4";
+      run "ExecutableTests/may_test2";
+      run "ExecutableTests/may_test1";
+    end
+  run "ExecutableTests/test6";
+end
+

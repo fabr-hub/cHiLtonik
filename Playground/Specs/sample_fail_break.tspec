@@ -1,0 +1,22 @@
+// Test nested conditionals
+
+allseq
+  z := query "Queries/query1_int_res";
+
+  if z > 25
+    run "ExecutableTests/extra_test1";
+  else
+    allseq
+      if z > 15
+        run "ExecutableTests/m9_test1";
+      else
+        // Play with the commands below
+        //fail_and_break;
+        //pass_and_break;
+        //pass;
+        //fail;
+      run "ExecutableTests/test2";
+    end
+  run "ExecutableTests/test4";
+end
+

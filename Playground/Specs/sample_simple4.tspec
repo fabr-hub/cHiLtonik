@@ -1,0 +1,10 @@
+allseq
+  run "ExecutableTests/test4";
+  if not (2*(4+6) <= 30) and true or false
+  then  // the keyword 'then' is optional
+    run "ExecutableTests/test2";
+  else
+    run "ExecutableTests/test4";
+  run "ExecutableTests/test6";
+end
+

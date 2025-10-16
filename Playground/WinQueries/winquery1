@@ -1,0 +1,6 @@
+#! /home/llocal/bin/python3.exe
+#! /mnt/c/Users/ms_cl/AppData/Local/Microsoft/WindowsApps/python3.exe
+#! /usr/bin/python3
+
+print("%d" % 24);
+

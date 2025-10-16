@@ -1,0 +1,23 @@
+// An example test specification
+// * using query under windows WSL to identify the python version running on windows
+// * echoing some additional text to stdout
+
+allseq
+  python_version := query "WinQueries/tellPythonVersion";
+
+  //if python_version matches "Python.*version:.*3[.].*"
+  if python_version is like "%%Python%%version:%%3.%%"
+  then  // the keyword 'then' is optional
+    allseq
+      print "We got some Python 3.x running on our windows box";
+      pass;
+    end
+  else
+    allseq
+      print "Unable to detect python 3.x on our windows box";
+      fail;
+    end
+
+  run "WinTests/wintest1";
+end
+

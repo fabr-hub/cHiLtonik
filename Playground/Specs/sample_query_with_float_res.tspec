@@ -1,0 +1,16 @@
+// Test query with a float result
+// Note: this will produce a run-time error during script execution
+//       since bash does not support floating point values!
+//       Currently, our specification language neither supports floats.
+
+allseq
+  //z := query "Queries/query_float_res";  // this causes a run-time error
+  z := query "Queries/query2_int_res";     // this is OK
+
+  if (z < 9)
+      run "ExecutableTests/test4";
+  else if (z > 11)
+      run "ExecutableTests/test5";
+  else
+      run "ExecutableTests/extra_test1";
+end

@@ -1,0 +1,138 @@
+General assumptions on executable test commands executed via
+  'run exefile'  :  a single executable test
+  'call exefile' :  an execution of a test suite compiled by the test framework
+or
+  'query exefile':  a single executable query
+
+#--
+
+1) An executable test command always returns a status code (0-255).
+   We call that code the '(return) status of the test command'.
+   This is standard for all executables on Unix.
+
+   A status != 0 is treated as an error.
+   ==> Execution of the test suite will immediately terminate with an error code.
+
+2) An executable test command executed via
+      'run exefile'
+      'call exefile'
+      'query exefile'
+   always produces at least one line of output via channel stdio.
+
+   The entire last line of this output is treated as the result value of the command.
+   We call that string the 'return value of the test command'.
+
+   In case of 'run exefile' and 'call exefile' it has to be
+   either
+     FAILED
+   or 
+     PASSED
+
+   In case of 'query exefile' the return value can be an abribitrary
+   string, e.g. 'M24' or 'Model A4.2'.
+   The string must not be enclosed by diaresis '"'.
+   This includes strings representing integer numbers like 10 or 42.
+
+   Such queries are used for retreaving configuration settings of a board connected
+   to the test environment (HiL).
+
+   In the generated bash scripts, all values retreaved from the execution of an
+   executable file are stored as strings.
+
+
+3) The return value FAILED will immediately terminate the execution
+   of an 'allseq' statement (block opened by keyword 'allseq').
+   Any string different from FAILED will be interpreted as the permission to go on.
+
+   On entry to an 'allseq' statement the history variable that stores the return value
+   of the test executed last is reset to 'UNDEF'.
+
+   The semantics of an 'allseq' statement is:
+      All tests must be successfull (return value is not FAILED)
+
+   The code emmitted from our generator will terminate execution
+   after the first test that produced the return value FAILED.
+
+   The return value of an entire 'allseq' statement is the return value
+   of the test executed last in the sequence.
+
+   If that code is 'UNDEF' a warning is issued by the generated code.
+
+4) The return value FAILED will not terminate the execution
+   of a 'may' test sequence (block opened by keyword 'mayseq').
+
+   On entry to a 'mayseq' statement the history variable that stores the return value
+   of the test executed last is reset to 'UNDEF'.
+
+   The semantics of a 'mayseq' is:
+      Individual tests may fail (return value is FAILED)
+
+   Thus the return value of an entire 'mayseq' statement
+   is always 'PASSED'.
+
+
+5) A return value PASSED will immediately terminate the execution
+   of an 'anyseq' statement (block opened by keyword 'anyseq').
+
+   On entry to ain 'anyseq' statement the history variable that stores the return value
+   of the test executed last is reset to 'UNDEF'.
+
+   The semantics of an 'anyseq' is:
+      Individual tests may fail (return value is FAILED)
+      However, at least one of the tests has to succeed (return value is PASSED)
+
+   The return value of an entire 'anyseq' statement is the return value
+   of the test executed last in the sequence.
+
+   If that code is 'UNDEF' a warning is issued by the generated code.
+
+   The code emmitted from our generator will terminate execution
+   after the first test that produced a return value different from FAILED.
+
+6) The assignment statements
+    a:= query test                      # assignment of the result value to string variable a
+    b:= arithmetic expression           # assignment of an expression to integer variable b
+    c:= string enclosed by diaresis '"' # assignment of string to string variable c
+
+   are special, since they do not set a return value.
+
+   Therefore, you should consider the use of the special statements
+   'pass', 'fail', 'pass_and_break' and 'fail_and_break', if the assignment is the last statement in 
+   a block or the only one in a conditional or loop.
+
+      pass          :   sets the result value 'PASSED'
+      fail          :   sets the result value 'FAILED'
+      pass_and_break:   sets the result value 'PASSED' and breaks the innermost sequence
+      fail_and_break:   sets the result value 'FAILED' and breaks the innermost sequence
+
+7) Variables are either used for storing values retrieved by queries, where
+   the value is used by subsequent conditionals or for controlling simple loop statements.
+
+   We assume that the variables either store integers or strings.
+   We do not support variables for floating point numbers!
+
+   NOTE:
+   Unfortunately, Bash does not support floating point arithemtics nor does it support
+   comparing floating point values via <,<=,>,>=.
+
+   The only way to cope with floating point values in our setting is
+   to treat them as strings.
+
+   Thus, the only options for comparing variables with floating point values is via
+   string comparison relation 'equals' and not(_ equals _).
+
+   Note however, that comparing float values via 'equals' is never appropriate
+   since representation of floats is not unique. You should always
+   compare like this: abs (f1 - f2) <= delta. 
+
+   Hint: if you need floating point arithmetics for the test automation
+         via cHiLtonik, you better write a generator for Python or some
+         other language, that is able to do floating point arithmetics.
+
+         In such a context, it would be also wise to add the concept of
+         (global) variable declarations that support type information.
+
+         Then, the generator would be able to select the correct functions
+         according to the types of the expressions.
+
+

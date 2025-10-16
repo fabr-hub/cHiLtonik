@@ -1,0 +1,80 @@
+#
+# Howto hack the user specific path to commonly installed windows apps
+#
+
+On Windows 10/11 the path to commonly installed apps is polluted by
+the name of the windows user that is currently logged in.
+
+E.g. if you have installed the Windows App Python 3.13 from the Python Software Foundation
+the binary is installed at e.g.
+
+C-Disk: /Program Files/WindowsApps/PythonSoftwareFoundation.Python.3.13_3.13.1008.0_x64__qbz5n2kfra8p0/python.exe
+
+However, a query for the environment variable %PATH% by windows user ms_cl yields in CMD.exe:
+
+C:\Users\ms_cl>echo %PATH%
+C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\ms_cl\AppData\Local\Microsoft\WindowsApps;;C:\ghcup\bin
+
+C:\Users\ms_cl>dir C:\Users\ms_cl\AppData\Local\Microsoft\WindowsApps\python3.exe
+ Volume in Laufwerk C: hat keine Bezeichnung.
+ Volumeseriennummer: 1EB2-C38A
+
+ Verzeichnis von C:\Users\ms_cl\AppData\Local\Microsoft\WindowsApps
+
+18.04.2025  14:27                 0 python3.exe
+               1 Datei(en),              0 Bytes
+               0 Verzeichnis(se), 139.874.734.080 Bytes frei
+
+Doing the same in a linux shell as linux user regensbu under WSL 2 yields:
+
+regensbu@yoga260-01:~$ type python3.exe
+python3.exe is /mnt/c/Users/ms_cl/AppData/Local/Microsoft/WindowsApps/python3.exe
+
+==> The path to the binary python3.exe is user specific :-(
+    Behold the prefix '/mnt/c/Users/ms_cl/'
+
+
+Thus, all scripts using that path after the '#!' are user specific :-(
+What a crap!
+
+# ----------
+
+Now, we present a moderate hack that does not need to fiddle arround
+with the permissions of directory  '/Program Files/WindowsApps'
+
+The unix user that is configured into the WSL container/VM simply creates
+a symblic link in a directory that is independant of the windows user.
+
+Example:
+windows user aka mickysoft id: ms_cl
+unix account in the WSL VM: regensbu
+
+As user regensbu in the running WSL:
+
+#--
+
+msid="ms_cl"
+winapp="python3.exe"
+
+sudo mkdir -p /home/llocal/bin
+sudo chown $USER:$USER /home/llocal/bin
+
+ln -s /mnt/c/Users/${msid}/AppData/Local/Microsoft/WindowsApps/${winapp} /home/llocal/bin/${winapp}
+
+#--
+
+That's all.
+Now, you can use the path /home/llocal/bin/${winapp} after the '#!' in the first line
+of your python scripts
+
+Example: A script that is running the Windows binary python3.exe from
+         within a bash script running under WSL 2
+
+
+#! /home/llocal/bin/python3.exe
+import sys
+print("I am Python version: %s" % sys.version);
+
+
+Enjoy!
+

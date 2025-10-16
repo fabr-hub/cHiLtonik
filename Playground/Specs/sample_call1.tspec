@@ -1,0 +1,25 @@
+// An example test specification
+// * using query identify_HIL
+// * testing a string for equality
+// * calling a sub test via command 'call'
+
+allseq
+  model := query "Queries/identify_HIL_string_res" "Bla" "Bums";
+
+  if model equals "M9"
+    allseq
+      run "ExecutableTests/m9_test1" "Bla Bums" "Didl" "Dum";
+      run "ExecutableTests/m9_test2";
+    end
+  else
+    allseq
+      print "Unexpected model";
+      fail;
+    end
+
+  // Call a test script in a sub-process
+  call "DummyScripts/sample_simple1.sh";
+
+  run "ExecutableTests/test5";
+end
+
