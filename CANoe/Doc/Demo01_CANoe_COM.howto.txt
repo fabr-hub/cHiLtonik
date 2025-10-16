@@ -1,0 +1,103 @@
+## Reset in case of failure
+
+cd /mnt/c/Users/Public/Documents/Vector/CANoe/Sample Configurations 18.4.26/Programming/Python
+
+rm -rf CANoeConfig/
+ 
+cp -r SAVED4/CANoeConfig .
+
+# ------------------
+# Step 1: Start CANoe
+# ------------------
+# Start the CANoe application via GUI
+# Stop at the window for selection of a configuration.
+# Do not open any configuration!
+
+# ------------------
+# Step 2: run the python script in the WSL2 box
+# ------------------
+
+cd ~/cHiLtonik/CANoe/Python
+
+# Run all tests specified in the test module
+
+./RunAllTests_UNIX_FABR.py
+
+># output
+
+Loaded CANoe version 18.4.26...
+Opening:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig/PythonBasicEmpty.cfg
+ConfigPath:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig
+path=C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\TestEnvironments/Test_Environment.tse
+Configuration: C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\PythonBasicEmpty.cfg is opened
+< measurement init >
+< measurement started >
+Press any key to start running test modules ...
+< MessageCycleTime  started >
+< Display  started >
+< Display  stopped >
+< EngineTest1  started >
+< EngineTest2  started >
+< HazardLight  started >
+< HazardLight  stopped >
+< EngineTest2  stopped >
+< EngineTest1  stopped >
+< MessageCycleTime  stopped >
+Press key 'e' to finish running test modules ...
+< measurement stopped >
+< measurement exit >
+PASSED
+
+# Run some tests specified in the test module
+
+./RunSomeTests_UNIX_FABR.py EngineTest1 HazardLight
+
+># output
+
+Loaded CANoe version 18.4.26...
+Opening:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig/PythonBasicEmpty.cfg
+ConfigPath:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig
+path=C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\TestEnvironments/Test_Environment.tse
+        selected test EngineTest1
+        selected test HazardLight
+Configuration: C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\PythonBasicEmpty.cfg is opened
+< measurement init >
+< measurement started >
+< EngineTest1  started >
+< HazardLight  started >
+< HazardLight  stopped >
+< EngineTest1  stopped >
+EngineTest1 : 1
+HazardLight : 1
+< measurement stopped >
+< measurement exit >
+PASSED
+
+
+# Sun a single test with specific reporting of test verdict
+
+./RunSingleTest_UNIX_FABR.py EngineTest1
+
+># output
+
+Loaded CANoe version 18.4.26...
+Opening:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig/PythonBasicEmpty.cfg
+ConfigPath:  C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig
+path=C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\TestEnvironments/Test_Environment.tse
+        selected test EngineTest1
+Configuration: C:\Users\Public\Documents\Vector\CANoe\Sample Configurations 18.4.26\Programming\Python\CANoeConfig\PythonBasicEmpty.cfg is opened
+< measurement init >
+< measurement started >
+< EngineTest1  started >
+< EngineTest1  stopped >
+EngineTest1 : 1
+< measurement stopped >
+< measurement exit >
+PASSED
+
+
+# ------------------
+# Step 3
+# ------------------
+# Finally, close CANoe.
+# Do not save the configuration!

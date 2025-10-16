@@ -1,0 +1,7 @@
+allseq
+  run "CANoeTests/PythonBasicEmpty/Display";
+  run "CANoeTests/PythonBasicEmpty/HazardLight";
+  run "CANoeTests/PythonBasicEmpty/EngineTest1";
+  run "CANoeTests/PythonBasicEmpty/EngineTest2";
+  run "CANoeTests/PythonBasicEmpty/MessageCycleTime";
+end

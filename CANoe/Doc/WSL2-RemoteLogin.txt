@@ -1,0 +1,35 @@
+# Install ssh server in WSL2 container
+
+sudo apt-get install openssh-server
+
+# In the WSL2 container:
+# Open the tunnel to enable remote login from a client via ssh to WSL2 container
+# We assume that the client machine (a linux server) runs sshd on port 22
+
+# Replace IP-address 192.168.254.75 by address of remote client
+
+ ssh -R 10522:localhost:22 -p 22 192.168.254.75
+ 
+ 
+# On the remote client, use the tunnel to connect to the WSL2 box
+
+# Check for the tunnelled sshd port on 10522
+
+sudo netstat -pnat | grep 10522
+
+# Connect
+
+ssh -p 10522 localhost
+
+# Run the demo
+
+cd ~/cHiLtonik/CANoe/Python
+
+# Run all tests specified in the test module
+
+./RunAllTests_UNIX_FABR.py
+
+# Run some tests specified in the test module
+
+./RunSomeTests_UNIX_FABR.py EngineTest1 HazardLight
+

@@ -1,0 +1,3 @@
+#!/bin/bash
+/home/llocal/bin/python3.exe Python/RunSingleTest_UNIX_FABR.py MessageCycleTime
+exit $?

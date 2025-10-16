@@ -1,0 +1,61 @@
+# ------------
+# Preparation
+# Start CANoe on your windows box.
+# Do not open any configuration.
+# Stop in the window for selecting configurations.
+
+
+# In the WSL2 container of your windows box
+
+
+cd ~/cHiLtonik/CANoe
+
+make clean; make
+
+runTestScript Scripts/sample_canoe_01.sh
+
+#> output
+
+-----------------------------------------------
+Executing test script Scripts/sample_canoe_01.sh
+-----------------------------------------------
+Starting execution of statement 'allseq'
+Initializing attribute '_test_res' to value 'UNDEF' on entry of 'allseq'
+    Running test CANoeTests/PythonBasicEmpty/Display produced value 'PASSED' as last line of output
+
+    Running test CANoeTests/PythonBasicEmpty/HazardLight produced value 'PASSED' as last line of output
+
+    Running test CANoeTests/PythonBasicEmpty/EngineTest1 produced value 'PASSED' as last line of output
+
+    Running test CANoeTests/PythonBasicEmpty/EngineTest2 produced value 'FAILED' as last line of output
+
+STOPPING execution of 'allseq' at level 1!
+Finished execution of statement 'allseq' with result 'FAILED'
+
+-----------------------------------------------
+Global attributes at end of script execution:
+_test_name    : CANoeTests/PythonBasicEmpty/EngineTest2
+_test_status  : 0
+_test_res     : FAILED
+_query_name   : UNDEF
+_query_status : UNDEF
+_query_res    : 'UNDEF'
+-----------------------------------------------
+FAILED
+
+
+# Compile a report
+
+
+genTestStats Output
+
+#> output
+
+Test statistics:
+    1	CANoeTests/PythonBasicEmpty/Display:PASSED
+    1	CANoeTests/PythonBasicEmpty/EngineTest1:PASSED
+    1	CANoeTests/PythonBasicEmpty/EngineTest2:FAILED
+    1	CANoeTests/PythonBasicEmpty/HazardLight:PASSED
+
+Script statistics:
+

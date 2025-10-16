@@ -1,0 +1,13 @@
+# First of all, we installed VisualStudio with additional option for
+# DotNet-Programming: C# ...
+#
+
+# Then, we installed the Python bindings for the COM interface
+#
+# In a Powershell on Win11
+#
+# Install the new package pywin32, not the old one pypiwin32
+
+pip install pywin32
+
+

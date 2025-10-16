@@ -1,0 +1,16 @@
+We obtained the Python programming example via the CANoe distribution
+CANoe version 18.4.26
+
+However, there is also a very good repo at git-hub by 
+    https://github.com/phoenix-wangxd/Vector
+
+
+More Info:
+
+Vector KnowledgeBase
+    https://support.vector.com/kb?id=kb_article_view&sysparm_article=KB0012474
+
+Vector Support:
+    https://www.vector.com/de/de/support-downloads/support/
+
+
